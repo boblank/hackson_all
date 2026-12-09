@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+data/.*.lock
+.openai/
+event-atlas/
+event-atlas*.html
+event-atlas.zip
+generated_images/
