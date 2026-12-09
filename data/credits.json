@@ -1,0 +1,5 @@
+[
+  { "file": "/img/expo.jpg", "description": "蓝紫色灯光下的科技大会会场", "source": "OpenAI ImageGen", "type": "AI 生成的展会主题配图" },
+  { "file": "/img/hack.jpg", "description": "电路板与计算模块的产品特写", "source": "OpenAI ImageGen", "type": "AI 生成的硬件主题配图" },
+  { "file": "/img/study.jpg", "description": "秋日校园庭院与红砖教学楼", "source": "OpenAI ImageGen", "type": "AI 生成的校园主题配图" }
+]

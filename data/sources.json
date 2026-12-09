@@ -1,0 +1,265 @@
+[
+  {
+    "id": "nvidia-gtc",
+    "name": "NVIDIA Developer",
+    "category": "hack",
+    "url": "https://developer.nvidia.com/gtc-hackathon",
+    "mode": "catalog",
+    "organizer": "NVIDIA",
+    "hosts": [
+      "developer.nvidia.com",
+      "luma.com",
+      "lu.ma"
+    ],
+    "detailPath": "^https://(?:luma\\.com|lu\\.ma)/[a-z0-9-]+/?$",
+    "parser": "structured",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "nvidia-community",
+    "name": "NVIDIA 全球开发者社区日历",
+    "category": "hack",
+    "url": "https://luma.com/nvidia-events",
+    "mode": "catalog",
+    "hosts": [
+      "luma.com",
+      "lu.ma"
+    ],
+    "detailPath": "^https://(?:luma\\.com|lu\\.ma)/(?!nvidia-events$|discover$|signin$|pricing$|calendar$)[a-zA-Z0-9_-]+/?$",
+    "parser": "nvidia-event",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "devpost",
+    "name": "Devpost 全球黑客松",
+    "category": "hack",
+    "url": "https://devpost.com/hackathons",
+    "fetchUrl": "https://devpost.com/api/hackathons",
+    "mode": "devpost",
+    "hosts": [
+      "devpost.com"
+    ],
+    "coverage": "全球公开赛事。主办机构只按目录的组织字段识别。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "kaggle",
+    "name": "Kaggle 竞赛目录",
+    "category": "hack",
+    "url": "https://www.kaggle.com/competitions",
+    "mode": "kaggle-cli",
+    "coverage": "官方 Kaggle CLI 只读列表；运行端须安装 kaggle，若要求认证，使用 Kaggle 官方凭据。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "mlh",
+    "name": "Major League Hacking 赛季日历",
+    "category": "hack",
+    "url": "https://www.mlh.com/seasons/2027/events/",
+    "mode": "mlh",
+    "coverage": "按当季目录发现学生黑客松，保留赛事官网和目录来源。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "ethglobal",
+    "name": "ETHGlobal 黑客松",
+    "category": "hack",
+    "url": "https://ethglobal.com/events",
+    "mode": "ethglobal",
+    "organizer": "ETHGlobal",
+    "coverage": "活动日历仅收录标记为 Hackathon 的活动。",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "hackster",
+    "name": "Hackster.io 硬件挑战赛",
+    "category": "hack",
+    "url": "https://www.hackster.io/contests",
+    "mode": "hackster",
+    "coverage": "读取竞赛参赛时限，排除抽奖、往期结果与奖品页。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "goai",
+    "name": "GOAI 世界人工智能开源大赛",
+    "category": "hack",
+    "url": "https://www.goaihz.com/news",
+    "mode": "catalog",
+    "parser": "goai",
+    "organizer": "杭州市开源人工智能基金会",
+    "hosts": [
+      "goaihz.com"
+    ],
+    "detailPath": "/news/[^/?]+(?:\\?|$)",
+    "linkText": "报名公告|报名启动|启动报名|开放报名|招募公告|报名开启|开始报名",
+    "coverage": "主办方赛事公告。发奖、公示、评审及复盘稿件不作为新赛事。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "modelscope-events",
+    "name": "魔搭社区全站竞赛/活动",
+    "category": "hack",
+    "url": "https://modelscope.cn/events",
+    "mode": "modelscope-list",
+    "hosts": [
+      "modelscope.cn"
+    ],
+    "coverage": "提取竞赛卡片与报名截止。未渲染时标示本轮仅监测。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "bilibili",
+    "name": "哔哩哔哩活动列表",
+    "category": "hack",
+    "url": "https://www.bilibili.com/blackboard/activity-list.html",
+    "mode": "catalog",
+    "hosts": [
+      "bilibili.com"
+    ],
+    "detailPath": "/(?:blackboard/[^?#]+|opus/\\d+)",
+    "linkText": "黑客松|开发者挑战赛|AI\\s*创造公开赛|硬件挑战赛|机器人挑战赛",
+    "parser": "bilibili",
+    "coverage": "仅收录明确指向项目创作或开发赛事的官方活动卡；渲染受限时记录监测状态。",
+    "intervalMinutes": 360
+  },
+  {
+    "id": "xiaohongshu",
+    "name": "小红书黑客松公开检索",
+    "category": "hack",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E9%BB%91%E5%AE%A2%E6%9D%BE",
+    "mode": "monitor",
+    "coverage": "公开检索入口，仅监测访问和页面变化。活动须另核主办方原文。",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "google",
+    "name": "Google Developers 活动公告",
+    "category": "hack",
+    "url": "https://developers.googleblog.com/en/search/?query=hackathon",
+    "mode": "catalog",
+    "organizer": "Google",
+    "hosts": [
+      "developers.googleblog.com"
+    ],
+    "detailPath": "/(?:en/)?[^/?]*(?:hackathon|hack-to|good-challenge)[^/?]*/?$",
+    "parser": "announcement",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "tianchi",
+    "name": "阿里云天池",
+    "category": "hack",
+    "url": "https://tianchi.aliyun.com/competition/programList",
+    "mode": "catalog",
+    "hosts": [
+      "tianchi.aliyun.com"
+    ],
+    "detailPath": "/competition/entrance/[0-9]+(?:/(?:information|introduction))?/?$",
+    "parser": "competition",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "modelscope",
+    "name": "魔搭 ModelScope",
+    "category": "hack",
+    "url": "https://modelscope.cn/active/AIstudio",
+    "mode": "modelscope",
+    "hosts": [
+      "modelscope.cn",
+      "mseo-ai-inf.ms.show"
+    ],
+    "intervalMinutes": 720
+  },
+  {
+    "id": "modelscope-editions",
+    "name": "魔搭 AI+∞ 往期赛题目录",
+    "category": "hack",
+    "url": "https://mseo-ai-inf.ms.show/editions",
+    "mode": "modelscope-editions",
+    "coverage": "按往期回顾卡片提取届次、赛题和官方日期，滚动发现新归档。",
+    "intervalMinutes": 720
+  },
+  {
+    "id": "ces",
+    "name": "CES / CTA",
+    "category": "expo",
+    "url": "https://www.ces.tech/about-ces/about-ces/",
+    "mode": "ces",
+    "organizer": "Consumer Technology Association",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "petfair",
+    "name": "亚洲宠物展览会",
+    "category": "expo",
+    "url": "https://en.petfairasia.com/exhibition/pfa.html",
+    "mode": "petfair",
+    "organizer": "上海万耀亚宠展览有限公司",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "waic",
+    "name": "世界人工智能大会 WAIC",
+    "category": "expo",
+    "url": "https://www.worldaic.com.cn/",
+    "mode": "structured",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "hku",
+    "name": "香港大学暑期学院",
+    "category": "study",
+    "url": "https://www.summerinstitute.hku.hk/programmes/undergraduate-postgraduate-programmes",
+    "mode": "catalog",
+    "hosts": [
+      "summerinstitute.hku.hk"
+    ],
+    "detailPath": "/programmes/detail/[\\w-]+/?$",
+    "parser": "hku",
+    "organizer": "香港大学暑期学院",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "harvard",
+    "name": "哈佛暑期学校海外项目",
+    "category": "study",
+    "url": "https://summer.harvard.edu/study-abroad-programs/",
+    "mode": "catalog",
+    "hosts": [
+      "summer.harvard.edu"
+    ],
+    "detailPath": "/study-abroad/[a-z0-9-]+/?$",
+    "parser": "program",
+    "organizer": "哈佛暑期学校",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "nus",
+    "name": "新加坡国立大学暑期项目",
+    "category": "study",
+    "url": "https://nus.edu.sg/gro/global-programmes/summer-and-winter-programmes/summer-programmes-at-nus",
+    "mode": "catalog",
+    "hosts": [
+      "nus.edu.sg"
+    ],
+    "detailPath": "^https?://[a-z0-9.-]+\\.nus\\.edu\\.sg/",
+    "linkText": "FASStrack Asia|Global Science Summer|IPSA-NUS Summer|Summer Programme in Entrepreneurship|Summer Workshop|Science Summer Institute|Young Fellowship|Asian Undergraduate Symposium|Symposium for Youth Leaders",
+    "parser": "program",
+    "organizer": "新加坡国立大学",
+    "intervalMinutes": 1440
+  },
+  {
+    "id": "tokyo-exchange",
+    "name": "东京大学校际交换 USTEP",
+    "category": "study",
+    "url": "https://www.u-tokyo.ac.jp/en/academics/ustep.html",
+    "mode": "catalog",
+    "hosts": [
+      "www.u-tokyo.ac.jp"
+    ],
+    "detailPath": "/en/academics/ustep-type-[a-z]+\\.html$",
+    "parser": "exchange",
+    "organizer": "东京大学",
+    "intervalMinutes": 1440
+  }
+]
